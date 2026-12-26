@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-readonly SHERPA_VERSION="1.13.5"
-readonly SHERPA_COMMIT="3dc7c569f31ca2cd4a20ed6f7db780327e6714c5"
+readonly SHERPA_VERSION="1.13.8"
+readonly SHERPA_COMMIT="11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf"
 readonly ONNX_VERSION="1.28.0"
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

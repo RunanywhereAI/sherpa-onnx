@@ -6,12 +6,17 @@ RunAnywhere can compute transcript confidence for its cloud-fallback router;
 the Windows pre-installed-ORT path also assigns both the runtime DLL and import
 library so CPU-only shared builds configure correctly.
 
-The current release line is based on upstream `v1.13.5`
-(`3dc7c569f31ca2cd4a20ed6f7db780327e6714c5`) and is built against ONNX Runtime
-`v1.28.0` (`da9b5e364c465de65c49d91e696cd6485270757f`). This is the newest ORT release
-with the static Apple and Web artifacts needed to keep every RunAnywhere SDK
-target on one ABI baseline. The public Sherpa C API is unchanged; the patch
-only fills the existing `ys_log_probs` result field for Whisper.
+The current release line is based on upstream `v1.13.8`
+(`11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf`) and is built against ONNX Runtime
+`v1.28.0` (`da9b5e364c465de65c49d91e696cd6485270757f`), not upstream's default
+of 1.28.2: Microsoft publishes no Android AAR or NuGet package (the iOS source)
+for 1.28.2. Before moving past 1.28.x, note that Microsoft's official Android,
+iOS, Linux and macOS binaries from 1.29.0 on embed a telemetry uploader that is
+on by default. The public Sherpa C API is unchanged by our patch; it only fills
+the existing `ys_log_probs` result field for Whisper.
+
+Stay on upstream 1.x. Sherpa 2.x removes espeak-ng, which Piper voices need, and
+changes C API struct layouts.
 
 Build and validate the four-ABI Android release archive with:
 
